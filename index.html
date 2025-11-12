@@ -1,0 +1,134 @@
+
+<html>
+    <style>
+        .main{
+            background-color: rgb(10, 11, 7);
+            background-image: url('https://pixeljoint.com/files/icons/full/forest.png');
+            background-repeat:repeat-x;
+            background-position:center;
+            background-size: cover;
+            width: 100%;
+            padding-top: 400px;
+            height: 100%;
+        }
+
+        
+
+        #game{
+            position: 0;
+            width: 100vw;
+            height: 100vh;
+        }
+
+
+
+        #sonic{
+          
+            position: absolute;
+            background-color: aqua;
+            width: 164px;
+            height: 164px;
+            left: 100px;
+            bottom: 100px;
+        }
+
+        #sonic img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .obj{
+            position: absolute;
+            bottom: 50px;
+            right: -100px;
+            width: 80px;
+            background-size: cover;
+            height: 80px;
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9JOrEkKaVzslQ5oqy2_cCMlIOmnFhYWLCew&s');
+            animation: move 2s linear infinite;
+        
+        }
+        .obj img{
+            width: 100%;
+            height: 100%;
+            position: absolute;
+        }
+
+        @keyframes move {
+            from {right: -100;}
+            to{right: 110vw;}
+        }
+        .jump{
+            animation: jump 0.6s ease;
+        }
+
+        @keyframes jump{
+            0%{bottom: 50px;}
+            40%{bottom: 200px;}
+            60% {bottom: 200px;}
+            100%{bottom: 50px;}
+        }
+    </style>
+    <head>
+        <title>Sonic the dino & Knuckles</title>
+        <link rel="icon" type="image/jpg" href="/knuckles2.jpg"/>
+    </head>
+    <body  class="main">
+
+        <section id="game">
+        <div id="sonic">
+           
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRkxOYSj0RXOP0liorZY9NXyQ94Te5Nxdgiw&s"/>
+            
+        </div>
+        <div id="obj" class="obj">
+
+        </div>
+        </section>
+
+        <script>
+            const sonic = document.getElementById('sonic');
+            const obj = document.getElementById('obj');
+
+            let isJumping = false;
+            let isGameOver = false;
+
+            document.addEventListener('keydown', (event)=>{
+                if(event.code === 'Space' && !isJumping && !isGameOver){
+                    jump();
+                }
+            });
+
+            function jump(){
+                isJumping = true;
+                sonic.classList.add('jump');
+                setTimeout(()=>{
+                    sonic.classList.remove('jump');
+                    isJumping = false;
+                }, 600);
+            }
+
+
+            setInterval(() => {
+                if(isGameOver) return;
+
+                const sonicRect = sonic.getBoundingClientRect();
+                const objRect = obj.getBoundingClientRect();
+
+                const overLap = !(sonicRect.top > objRect.bottom || sonicRect.bottom < objRect.top || sonicRect.right < objRect.left || sonicRect.left > objRect.right);
+            
+
+            if(overLap){
+                isGameOver = false;
+                sonic.style.backgroundImage = '/knuckles2.jpg';
+                
+                alert('morreu seu lixo');
+            }
+
+            }, 50 );
+            
+        </script>
+        
+    </body>
+</html>
